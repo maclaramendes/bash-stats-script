@@ -42,3 +42,19 @@ df -h / | awk 'NR==2 {
     print "Total: " $2 "\nUsed: " $3 " (" $5 ")\nFree: " $4
 }'
 echo
+
+#CPU consuming process
+echo  "Top5 process by CPU usage:"
+ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head -n 6
+echo
+
+#Memory-consuming process
+echo "Top 5 process by Memory Usage"
+ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head -n 6
+echo
+
+#logged in users
+echo "Logged in users:"
+who
+echo
+
